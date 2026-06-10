@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="Tools.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<header class="header">
+  <div class="nav">
+    <div class="nav__logo">
+      <img src="img/logo-greenhouse.jpg">
+    </div>
+
+       <div class="nav__menu" id="nav-menu">
+      <ul class="nav__list">
+        <li>
+          <a href="index.html" class="nav__link">
+            <span>Home Page</span>
+            <span>Home Page</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="Dashbroad.html" class="nav__link">
+            <span>Dashboard</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="Tools.html" class="nav__link">
+            <span>Tools</span>
+            <span>Tools</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="History.html" class="nav__link">
+            <span>History</span>
+            <span>History</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="login.html" class="nav__link">
+            <span>Login</span>
+            <span>Login</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Toggle navigation">
+      <span class="nav__toggle-icon">☰</span>
+   </button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero__content">
+    <h1>Welcome to Our Greenhouse 🌿</h1>
+    <p>Sistem monitoring suhu, kelembapan dan penyiraman otomatis</p>
+    <button class="btn" id="get-started" type="button">Get Started</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section">
+  <div class="about__container">
+    <img src="img/hmzz.jpeg" alt="greenhouse">
+
+    <div class="about__text">
+       <h1>Apa itu Greenhouse?</h1>
+    <p>
+      Green house (rumah kaca) adalah bangunan tertutup, biasanya berdinding
+      plastik atau kaca yang dipakai untuk membudidayakan tanaman dengan
+      mengontrol lingkungan di dalamnya, seperti suhu, cahaya, kelembapan,
+      dan sirkulasi udara.
+    </p>
+
+    <p>
+      Cahaya matahari bisa masuk ke dalam, lalu panasnya terperangkap sehingga
+      suhu di dalam greenhouse lebih hangat dan stabil dibandingkan di luar.
+    </p>
+    </div>
+
+     <!-- Fungsi dipindah ke bawah -->
+    <div class="fungsi-box">
+      <img src="img/rumahgreenhouse.jpeg" alt="">
+
+      <h2>🌱 Fungsi Greenhouse</h2>
+      <ul>
+        <li>Melindungi tanaman dari hujan deras, angin kencang, dan hama</li>
+        <li>Mengatur suhu dan kelembapan</li>
+        <li>Meningkatkan pertumbuhan tanaman</li>
+        <li>Menanam di luar musim</li>
+        <li>Meningkatkan hasil panen</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= Documentation ================= -->
+<section id="Documentation" class="section">
+  <h1 class="section__title">Documentation</h1>
+  <p class="section__subtitle">Dokumentasi saat mencoba alat Green House</p>
+
+  <p class="section__subtitle">COOMING SOON</p>
+
+
+
+  <!-- <div class="video-container">
+    <video controls src=""></video>
+  </div> -->
+
+</section>
+
+  
+<script>
+  document.getElementById('get-started').addEventListener('click', function () {
+    const user = localStorage.getItem('greenhouse_user');
+    window.location.href = user ? 'Dashbroad.html' : 'login.html';
+  });
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

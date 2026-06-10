@@ -1,0 +1,901 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* =========================
+   ROOT VARIABLES
+   Variabel global untuk warna, font, ukuran, dan shadow.
+   Tujuannya supaya styling mudah diubah dari satu tempat.
+========================= */
+:root {
+  --header-height: 3.5rem;
+  --transparent-color: hsla(0, 0%, 100%, 0.2);
+  --first-color: hsl(236, 100%, 48%);
+  --black-color: hsl(0, 0%, 0%);
+  --white-color: hsl(0, 0%, 100%);
+  --body-color: hsl(0, 0%, 100%);
+  --nav-shadow: 0 4px 16px hsla(0, 0%, 0%, 0.18);
+  --body-font: "Montserrat", sans-serif;
+  --normal-font-size: 0.938rem;
+  --small-font-size: 0.813rem;
+}
+
+@media screen and (min-width: 1150px) {
+  :root {
+    --normal-font-size: 1rem;
+    --small-font-size: 0.875rem;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--body-font);
+}
+
+/* =========================
+   GLOBAL
+   Reset dasar untuk semua elemen dan aturan umum halaman.
+   Bagian ini membuat layout lebih konsisten di semua browser.
+========================= */
+html {
+  /* Membuat perpindahan scroll ke section terasa halus. */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Warna dasar halaman dan mencegah layout melebar ke samping. */
+  background: #f5f7f5;
+  color: #111;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  /* Media otomatis menyesuaikan lebar container. */
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+section {
+  /* Jarak aman saat pindah ke anchor agar tidak tertutup navbar fixed. */
+  scroll-margin-top: 120px;
+}
+
+.section {
+  /* Padding default untuk tiap section. */
+  padding: 30px 20px;
+}
+
+.section h2 {
+  /* Gaya judul utama section. */
+  text-align: center;
+  margin-top: 35px;
+  margin-bottom: 25px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.cards h2 {
+  padding-top: 10px;
+}
+
+/* =========================
+   NAVBAR
+   Bagian navigasi utama yang selalu berada di atas halaman.
+   Desktop memakai menu horizontal, mobile memakai hamburger menu.
+========================= */
+.header {
+  /* Membuat navbar tetap terlihat saat halaman di-scroll. */
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 1100px);
+  z-index: 1000;
+}
+
+.nav {
+  /* Kotak utama navbar dengan blur dan sudut membulat. */
+  min-height: 3.75rem;
+  background: hsla(0, 0%, 100%, 0.93);
+  backdrop-filter: blur(30px);
+  padding: 0 1.3rem;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: var(--nav-shadow);
+}
+
+.nav__logo {
+  /* Menempatkan logo di sisi kiri navbar. */
+  position: absolute;
+  left: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 2;
+}
+
+.nav__logo img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 30%;
+}
+
+.nav__list {
+  /* Menyusun item navbar secara horizontal. */
+  list-style: none;
+  display: flex;
+  align-items: center;
+  column-gap: 1.8rem;
+}
+
+.nav__link {
+  /* Tampilan link menu utama. */
+  color: var(--black-color);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.nav__link span {
+  transition: 0.4s;
+}
+
+.nav__link span:nth-child(2) {
+  /* Teks kedua dipakai untuk efek hover slide. */
+  position: absolute;
+  transform: translateY(150%);
+}
+
+.nav__link:hover span:nth-child(1) {
+  transform: translateY(-150%);
+}
+
+.nav__link:hover span:nth-child(2) {
+  transform: translateY(0);
+}
+
+.nav__toggle {
+  /* Tombol hamburger untuk tampilan mobile. */
+  position: absolute;
+  right: 1.25rem;
+  font-size: 1.7rem;
+  display: none;
+  cursor: pointer;
+  color: var(--black-color);
+  background: transparent;
+  border: 0;
+  z-index: 3;
+}
+
+.nav__toggle-icon {
+  display: block;
+  line-height: 1;
+}
+
+.nav__toggle.is-open .nav__toggle-icon {
+  font-size: 2rem;
+  visibility: hidden;
+  position: relative;
+}
+
+.nav__toggle.is-open .nav__toggle-icon::after {
+  content: "×";
+  visibility: visible;
+  position: absolute;
+  inset: 0;
+}
+
+.scroll-nav {
+  /* Efek navbar saat user scroll ke bawah. */
+  top: 10px;
+  transform: translateX(-50%) scale(0.97);
+}
+
+/* =========================
+   HERO
+   Section pembuka website dengan background besar dan tombol utama.
+========================= */
+.hero {
+  /* Hero memakai background image dan posisi konten di tengah. */
+  min-height: 90vh;
+  margin: 20px;
+  padding: 120px 20px 60px;
+  border-radius: 30px;
+  background: url("img/wallpaper greenhouse.jpeg") center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero::before {
+  /* Overlay gelap agar teks di atas gambar lebih mudah dibaca. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 30px;
+}
+
+.hero__content {
+  /* Area teks dan tombol di tengah hero. */
+  position: relative;
+  color: white;
+  text-align: center;
+  max-width: 720px;
+  width: 100%;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 15px 0 24px;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.btn {
+  /* Tombol utama yang dipakai di hero dan bisa dipakai ulang. */
+  background: #4caf50;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================
+   ABOUT
+   Section penjelasan greenhouse dan fungsi greenhouse.
+========================= */
+.about__container {
+  /* Flex dipakai agar gambar dan teks bisa sejajar lalu turun saat mobile. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about__container > img {
+  /* Gambar utama greenhouse. */
+  width: min(100%, 320px);
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.about__text {
+  /* Area teks penjelasan di samping gambar. */
+  flex: 1 1 420px;
+  min-width: 280px;
+  text-align: left;
+}
+
+.about__text h1 {
+  font-size: 25px;
+  margin: 40px 0 15px;
+}
+
+.about__text p {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.fungsi-box {
+  /* Grid khusus untuk bagian fungsi greenhouse. */
+  width: 100%;
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 10px 32px;
+  align-items: center;
+}
+
+.fungsi-box img {
+  /* Gambar pendukung di bagian fungsi greenhouse. */
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  width: 320px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.fungsi-box h2 {
+  grid-column: 1 / 2;
+  font-size: 25px;
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.fungsi-box ul {
+  /* List fungsi dibuat bersih tanpa bullet bawaan browser. */
+  grid-column: 1 / 2;
+  list-style: none;
+  padding-left: 0;
+  text-align: left;
+}
+
+.fungsi-box li {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.cards {
+  /* Wrapper section berbasis card seperti Spray Mode dan Tools. */
+  background: url("img/background .jpeg");
+  border-radius: 40px;
+  margin: 10px;
+  padding: 30px 20px 40px;
+}
+
+.card-container {
+  /* Menyusun card dengan wrap agar responsif. */
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.card {
+  /* Gaya kotak tiap item tools atau konten card. */
+  width: min(100%, 260px);
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 6px;
+}
+
+.card p {
+  line-height: 1.5;
+  color: #555;
+}
+
+.button-group {
+  /* Grup tombol ON/OFF pada spray mode. */
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.button-group button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 24px;
+  color: white;
+  cursor: pointer;
+}
+
+.button-group button:first-child,
+.on {
+  background: #4caf50;
+}
+
+.button-group button:last-child,
+.off {
+  background: #e53935;
+}
+
+/* =========================
+   DASHBOARD
+   Bagian monitoring data sensor.
+   Layout dashboard diisi oleh JavaScript tanpa mengubah HTML manual.
+========================= */
+
+/* Dashboard layout utama */
+.dashboard {
+  /* Grid utama dashboard: chart besar, panel samping, dan kartu metrik. */
+  width: min(1120px, calc(100% - 24px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 18px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.dashboard-source {
+  /* Menyimpan data mentah sensor untuk dibaca JavaScript tanpa ditampilkan. */
+  display: none;
+}
+
+/* Dashboard panel utama dan samping */
+.dashboard-panel {
+  /* Gaya dasar panel putih di dashboard. */
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e8eef3;
+  box-shadow: 0 10px 28px rgba(17, 40, 78, 0.08);
+  /* Padding untuk panel besar dashboard. */
+  padding: 24px;
+}
+
+.dashboard-panel--main {
+  min-height: 360px;
+}
+
+.dashboard-panel--side {
+  min-height: 360px;
+}
+
+.dashboard-panel__top {
+  /* Header panel utama dashboard. */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-panel__title h3 {
+  font-size: 1.5rem;
+  color: #1d3557;
+  margin-bottom: 0.35rem;
+}
+
+.dashboard-panel__title p {
+  color: #6b7a90;
+  font-size: 0.95rem;
+}
+
+/* Dashboard status koneksi */
+.dashboard-status-badge {
+  /* Badge status koneksi sensor/broker. */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #f3fbf4;
+  color: #2f8f46;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.dashboard-status-badge::before {
+  /* Titik indikator hidup dengan animasi pulse. */
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  animation: pulse-live 1.8s infinite;
+}
+
+/* Dashboard chart utama */
+.dashboard-canvas-wrap {
+  width: 100%;
+}
+
+.dashboard-canvas-wrap canvas {
+  /* Canvas utama untuk chart temperature dan humidity. */
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Dashboard panel humidity */
+.dashboard-side__hero {
+  /* Header ringkas untuk panel humidity di sisi kanan. */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.dashboard-side__drop {
+  /* Icon kotak biru untuk identitas humidity. */
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #35d5ff 0%, #1ea6ff 100%);
+  color: #fff;
+  font-size: 1.8rem;
+}
+
+.dashboard-side__value h3 {
+  font-size: 1.55rem;
+  color: #1d3557;
+  margin-bottom: 0.15rem;
+}
+
+.dashboard-side__value p {
+  color: #6b7a90;
+  font-size: 0.9rem;
+}
+
+.dashboard-mini-chart {
+  margin-top: 12px;
+}
+
+.dashboard-mini-chart canvas {
+  /* Canvas kecil khusus grafik humidity. */
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  background:
+    linear-gradient(to right, rgba(30, 166, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 166, 255, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-color: #fbfeff;
+}
+
+/* Dashboard kartu metrik bawah */
+.dashboard-metrics-grid {
+  /* Grid kartu data sensor di bawah chart. */
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-metric-card {
+  /* Gaya dasar kartu nilai sensor seperti temperature, humidity, pH, soil. */
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #e8eef3;
+  box-shadow: 0 10px 28px rgba(17, 40, 78, 0.08);
+  padding: 22px 20px;
+}
+
+.dashboard-metric-card h4 {
+  color: #67758d;
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.dashboard-metric-card__value {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: #1d3557;
+  font-weight: 800;
+}
+
+.dashboard-metric-card__sub {
+  margin-top: 8px;
+  color: #7a889c;
+  font-size: 0.92rem;
+}
+
+.metric-temp .dashboard-metric-card__value {
+  color: #377dff;
+}
+
+.metric-humidity .dashboard-metric-card__value {
+  color: #1ebeff;
+}
+
+.metric-ph .dashboard-metric-card__value {
+  color: #ff8f3d;
+}
+
+.metric-soil .dashboard-metric-card__value {
+  color: #4caf50;
+}
+
+@keyframes pulse-live {
+  /* Animasi denyut untuk indikator status live. */
+  0% {
+    box-shadow: 0 0 0 0 rgba(156, 255, 180, 0.9);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(156, 255, 180, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(156, 255, 180, 0);
+  }
+}
+
+/* =========================
+   DOCUMENTATION
+   Section untuk video dokumentasi project greenhouse.
+========================= */
+#Documentation {
+  /* Seluruh isi documentation dipusatkan. */
+  text-align: center;
+  padding: 60px 20px;
+}
+
+#Documentation .section__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+#Documentation .section__subtitle {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-container video {
+  /* Video dibuat fleksibel agar aman di layar kecil. */
+  width: min(100%, 720px);
+  border-radius: 15px;
+}
+
+/* =========================
+   RESPONSIVE
+   Aturan khusus untuk tablet dan mobile.
+   Di sini layout desktop disesuaikan agar tetap nyaman di layar kecil.
+========================= */
+@media screen and (max-width: 1150px) {
+  .nav {
+    /* Navbar mobile: isi dijarakkan karena tombol hamburger muncul. */
+    justify-content: space-between;
+    padding: 0 1.1rem;
+  }
+
+  .nav__logo,
+  .nav__toggle {
+    position: static;
+  }
+
+  .nav__menu {
+    /* Menu dropdown mobile yang dibuka oleh hamburger. */
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    width: min(40%, 420px);
+    background: rgba(0, 0, 0, 0.94);
+    padding: 5rem 1.2rem 2rem;
+    border-radius: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    row-gap: 1.5rem;
+  }
+
+  .nav__link {
+    color: white;
+    min-width: 180px;
+    padding: 0.2rem 0;
+  }
+
+  .show-menu {
+    /* Class ini ditambahkan oleh JavaScript saat menu dibuka. */
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 4.6rem) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    /* Padding section diperkecil untuk tablet/mobile. */
+    padding: 24px 16px;
+  }
+
+  .section h2 {
+    font-size: 24px;
+    margin-top: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hero {
+    /* Hero dibuat lebih ringkas di layar kecil. */
+    min-height: 78vh;
+    margin: 12px;
+    padding: 110px 18px 48px;
+    border-radius: 24px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 0.98rem;
+  }
+
+  .about__container {
+    gap: 28px;
+  }
+
+  .about__container > img {
+    height: auto;
+  }
+
+  .about__text {
+    min-width: 0;
+  }
+
+  .about__text h1 {
+    margin-top: 0;
+    font-size: 24px;
+  }
+
+  .about__text p {
+    font-size: 16px;
+  }
+
+  .fungsi-box {
+    /* Grid fungsi greenhouse diubah jadi satu kolom saat mobile. */
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .fungsi-box img {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .fungsi-box h2,
+  .fungsi-box ul {
+    grid-column: auto;
+    text-align: left;
+  }
+
+  .fungsi-box li {
+    font-size: 16px;
+  }
+
+  .cards {
+    margin: 12px;
+    padding: 24px 16px 32px;
+    border-radius: 28px;
+  }
+
+  .card {
+    width: min(100%, 340px);
+  }
+
+  .dashboard {
+    /* Dashboard berubah jadi satu kolom di tablet/mobile. */
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-panel {
+    padding: 18px;
+  }
+
+  .dashboard-metric-card {
+    padding: 18px;
+  }
+
+  .dashboard-panel__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-metrics-grid {
+    /* Kartu metrik menjadi dua kolom di layar menengah. */
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  #Documentation .section__title {
+    font-size: 24px;
+  }
+
+  #Documentation .section__subtitle {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    /* Navbar dipadatkan lagi untuk layar HP kecil. */
+    width: calc(90% - 20px);
+    top: 0.75rem;
+  }
+
+  .nav {
+    min-height: 1.6rem;
+    border-radius: 24px;
+    padding: 0 0.4rem;
+  }
+
+  .nav__logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav__menu {
+    width: calc(100% - 20px);
+    top: 0.75rem;
+    padding-top: 4.5rem;
+  }
+
+  .hero {
+    margin: 10px;
+    min-height: 72vh;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .btn,
+  .button-group button {
+    /* Tombol dibuat penuh agar lebih mudah disentuh di HP. */
+    width: 100%;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .dashboard p {
+    font-size: 0.98rem;
+  }
+
+  .dashboard-metrics-grid {
+    /* Kartu metrik jadi satu kolom penuh di HP kecil. */
+    grid-template-columns: 1fr;
+  }
+}

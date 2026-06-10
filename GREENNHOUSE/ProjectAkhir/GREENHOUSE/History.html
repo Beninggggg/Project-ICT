@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History Monitoring</title>
+  <link rel="stylesheet" href="History.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="nav">
+      <div class="nav__logo">
+        <img src="img/logo-greenhouse.jpg" alt="Greenhouse">
+      </div>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link"><span>Home Page</span><span>Home Page</span></a></li>
+          <li><a href="Dashbroad.html" class="nav__link"><span>Dashboard</span><span>Dashboard</span></a></li>
+          <li><a href="Tools.html" class="nav__link"><span>Tools</span><span>Tools</span></a></li>
+          <li><a href="History.html" class="nav__link"><span>History</span><span>History</span></a></li>
+          <li><a href="login.html" class="nav__link"><span>Login</span><span>Login</span></a></li>
+        </ul>
+      </div>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Toggle navigation">
+        <span class="nav__toggle-icon">☰</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="history-page">
+    <section class="history-hero">
+      <h1>History Monitoring</h1>
+      <p>Riwayat data sensor dan aktuator yang tersimpan di database backend Sistem IoT.</p>
+    </section>
+
+    <section class="history-toolbar">
+      <div class="history-tabs">
+        <button class="history-tab active" data-type="sensor">Sensor</button>
+        <button class="history-tab" data-type="actuator">Aktuator</button>
+        <button class="history-tab" data-type="all">Semua</button>
+      </div>
+      <button class="refresh-button" id="refresh-history">Refresh</button>
+    </section>
+
+    <section class="history-card">
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Serial Number</th>
+              <th>Tipe</th>
+              <th>Nama</th>
+              <th>Nilai</th>
+              <th>Topic MQTT</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="7" class="history-empty">Memuat data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="History.js"></script>
+  <script src="nav.js"></script>
+</body>
+</html>

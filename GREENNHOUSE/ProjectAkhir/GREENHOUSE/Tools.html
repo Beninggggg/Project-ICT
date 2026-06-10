@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="Tools.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<header class="header">
+  <div class="nav">
+    <div class="nav__logo">
+      <img src="img/logo-greenhouse.jpg">
+    </div>
+
+       <div class="nav__menu" id="nav-menu">
+      <ul class="nav__list">
+        <li>
+          <a href="index.html" class="nav__link">
+            <span>Home Page</span>
+            <span>Home Page</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="Dashbroad.html" class="nav__link">
+            <span>Dashboard</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="Tools.html" class="nav__link">
+            <span>Tools</span>
+            <span>Tools</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="History.html" class="nav__link">
+            <span>History</span>
+            <span>History</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="login.html" class="nav__link">
+            <span>Login</span>
+            <span>Login</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Toggle navigation">
+      <span class="nav__toggle-icon">☰</span>
+   </button>
+</header>
+
+
+    <section class="section cards" id="tools">
+  <h2>Tools</h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <img src="img/dht.png" alt="DHT22">
+      <h3>DHT 22</h3>
+      <p>Sensor untuk mengukur suhu dan kelembapan udara.</p>
+    </div>
+
+    <div class="card">
+      <img src="img/soilmoisture.png" alt="Soil Moisture">
+      <h3>Soil Moisture</h3>
+      <p>Sensor untuk mengukur kelembapan tanah.</p>
+    </div>
+
+    <div class="card">
+      <img src="img/pHtanah.png" alt="PH Tanah">
+      <h3>PH Tanah</h3>
+      <p>Sensor untuk mengukur tingkat keasaman tanah.</p>
+    </div>
+
+     <div class="card">
+      <img src="img/relay.png" alt="Relay">
+      <h3>Relay</h3>
+      <p>Relay menerima sinyal perintah dari mikrokontroler untuk memutus atau menyambungkan aliran listrik yang lebih besar ke pompa.</p>
+    </div>
+
+      <div class="card">
+      <img src="img/waterpump.png" alt="Water Pump">
+      <h3>Water Pump</h3>
+      <p>relay menerima sinyal "ON" dari mikrokontroler (ESP32/Arduino), relay menutup sirkuit listrik sehingga pompa menyala dan menghisap air dari tangki.</p>
+    </div>
+
+       <div class="card">
+      <img src="img/sprinkle.png" alt="Sprinkle">
+      <h3>Sprinkle</h3>
+      <p>Sprinkler menerima dorongan air bertekanan dari pompa melalui selang, lalu mengubah aliran air tersebut menjadi semprotan yang tersebar merata ke tanaman.</p>
+   </div>
+
+    <div class="card">
+        <img src="img/Bubuk PH.png" alt="Soil">
+        <h3>Bubuk PH</h3>
+        <p>pupuk cair yang di gunakan dengan cara disiram atau disemprotkan ke tanaman agar mendapatkan nutrisi dengan cepat diserap dan membantu pertumbuhan tanaman.</p>
+
+      </div>
+
+
+  </div>
+</section>
+<script src="nav.js"></script>
+</body>
+</html>
